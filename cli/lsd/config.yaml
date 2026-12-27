@@ -1,0 +1,19 @@
+# lsd 配置 — 搭配 Maple Mono NF CN 与 Catppuccin Mocha
+classic: false
+color:
+  when: auto
+  theme: custom
+icons:
+  when: auto
+  theme: fancy
+  separator: " "
+indicators: false
+layout: grid
+date: relative
+size: default
+permission: rwx
+sorting:
+  column: name
+  reverse: false
+  dir-grouping: first
+hyperlink: auto

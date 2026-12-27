@@ -1,0 +1,92 @@
+# ==============================================================================
+# Ghostty 美化配置 (Catppuccin Mocha · 轻度毛玻璃 · Maple Mono NF CN · 光标拖尾)
+# 修改后可在 Ghostty 中按 Cmd + Shift + , 实时重载大部分配置
+# ==============================================================================
+
+# --- 配色主题 ---
+theme = Catppuccin Mocha
+window-colorspace = display-p3
+# 最低对比度保护，避免暗色文字在毛玻璃背景下难以辨认
+minimum-contrast = 1.1
+
+# --- 字体与排版 ---
+# Maple Mono NF CN 原生自带中文、代码连字 (=> != ===) 与 Nerd Font 图标
+font-family = Maple Mono NF CN
+font-size = 14
+font-thicken = true
+font-thicken-strength = 128
+adjust-cell-height = 15%
+# Maple Mono OpenType 字形特性：斜杠零 (zero)、简洁标点 (cv01)、编程连字 (calt)
+font-feature = +zero, +cv01, +calt
+
+# --- 窗口质感与布局 ---
+# 轻度毛玻璃：兼顾层次感与文字清晰度
+background-opacity = 0.90
+background-blur = 20
+
+# 背景图片（全屏等比铺满，与 Catppuccin Mocha 深色底柔和融合）
+background-image = __HOME__/.config/ghostty/backgrounds/M3.jpeg
+# background-image = __HOME__/.config/ghostty/backgrounds/Autumn_Palette.jpg
+# background-image = __HOME__/.config/ghostty/backgrounds/earth.jpeg
+background-image-opacity = 0.22
+background-image-fit = cover
+background-image-position = center
+background-image-repeat = false
+
+# 透明融合标题栏（保留红绿灯，隐藏文件夹图标让顶部更简洁）
+macos-titlebar-style = transparent
+macos-titlebar-proxy-icon = hidden
+# 自定义 Dock 应用图标（可选: official / holographic / xray / retro / glass / blueprint / microchip 等）
+macos-icon = holographic
+
+# 舒适的窗口留白与对称内边距
+window-padding-x = 14
+window-padding-y = 12
+window-padding-balance = true
+window-padding-color = background
+window-save-state = always
+# 隐藏滚动条让界面更纯净，新标签页紧邻当前标签打开
+scrollbar = never
+window-new-tab-position = current
+
+# 分屏视觉层次（Catppuccin Mocha Surface1 分割线）
+unfocused-split-opacity = 0.78
+split-divider-color = #45475a
+
+# --- 光标与平滑拖尾动画 ---
+# 可选: bar / block / underline
+cursor-style = bar
+cursor-style-blink = true
+cursor-click-to-move = true
+
+# 自定义 GLSL 着色器链：光标拖尾 → 复古 CRT 扫描线+阴极射线灼烧 → 偶发烧屏世界Bug → 柔和文字辉光与暗角
+# （其他备用着色器：matrix_rain.glsl / floating_particles.glsl，取消注释即可切换）
+# custom-shader = __HOME__/.config/ghostty/shaders/matrix_rain.glsl
+# custom-shader = __HOME__/.config/ghostty/shaders/floating_particles.glsl
+custom-shader = __HOME__/.config/ghostty/shaders/cursor_smear.glsl
+custom-shader = __HOME__/.config/ghostty/shaders/crt_ripple.glsl
+custom-shader = __HOME__/.config/ghostty/shaders/crt_world_bug.glsl
+custom-shader = __HOME__/.config/ghostty/shaders/atmosphere.glsl
+custom-shader-animation = true
+
+# --- 交互体验精调 ---
+# 鼠标选中文本自动复制到剪贴板
+copy-on-select = clipboard
+# 输入时自动隐藏鼠标指针
+mouse-hide-while-typing = true
+# 将 Option 键映射为 Alt（便于使用 Alt+B / Alt+F 等终端快捷键）
+macos-option-as-alt = true
+
+# --- 全局下拉快捷终端 (Quick Terminal) ---
+# 按 Command + Shift + T 从屏幕顶部滑出/隐藏（首次使用需在系统设置授予 Ghostty 辅助功能权限）
+quick-terminal-position = top
+quick-terminal-size = 45%
+quick-terminal-animation-duration = 0.18
+quick-terminal-autohide = true
+keybind = global:super+control+t=toggle_quick_terminal
+
+# --- 实用快捷键 ---
+# 清空当前屏幕与回滚缓存 / 放大或还原当前分屏 / 重置异常终端状态
+keybind = super+k=clear_screen
+keybind = super+shift+enter=toggle_split_zoom
+keybind = super+shift+r=reset

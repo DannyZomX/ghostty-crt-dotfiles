@@ -1,0 +1,39 @@
+# lsd Catppuccin Mocha 配色表
+user: 183
+group: 147
+permission:
+  read: 151
+  write: 223
+  exec: 211
+  exec-sticky: 183
+  no-access: 240
+  octal: 116
+  acl: 116
+  context: 117
+date:
+  hour-old: 151
+  day-old: 116
+  older: 111
+size:
+  none: 240
+  small: 151
+  medium: 223
+  large: 216
+inode:
+  valid: 218
+  invalid: 240
+links:
+  valid: 218
+  invalid: 240
+tree-edge: 242
+git-status:
+  default: 245
+  unmodified: 245
+  ignored: 240
+  new-in-index: 151
+  new-in-workdir: 151
+  typechange: 223
+  deleted: 211
+  renamed: 116
+  modified: 223
+  conflicted: 211
