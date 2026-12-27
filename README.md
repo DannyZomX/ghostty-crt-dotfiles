@@ -27,8 +27,7 @@
 
 ## 在新 Mac 上一键安装
 
-1. 先安装 [Ghostty](https://ghostty.org)。
-2. 克隆本项目并运行安装脚本：
+无需提前安装 Ghostty——脚本会自动检测并在缺失时通过 Homebrew 或官方 `Ghostty.dmg` 自动安装：
 
 ```zsh
 git clone git@github.com:DannyZomX/ghostty-crt-dotfiles.git ~/ghostty-crt-dotfiles
@@ -41,6 +40,7 @@ chmod +x install.sh
 ```zsh
 ./install.sh --p10k=lean      # 默认用极简无底 CRT 绿屏提示符
 ./install.sh --p10k=rainbow   # 默认用彩虹胶囊提示符
+./install.sh --skip-ghostty   # 跳过自动安装 Ghostty.app
 ./install.sh --skip-fonts     # 跳过字体下载
 ./install.sh --skip-cli       # 跳过 CLI 工具下载
 ```
