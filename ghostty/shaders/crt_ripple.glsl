@@ -1,13 +1,13 @@
-// Retro CRT Scanlines + Subtle Scan-Beam Background Refraction + Cathode-Ray Phosphor Burn
+// Retro CRT Scanlines + Scan-Beam Horizontal Line-Shift + Cathode-Ray Phosphor Burn
 // Designed for Ghostty 1.4+ (preserves text crispness and premultiplied alpha transparency).
 
-// --- CRT Scanline & Scan-Beam Refraction Parameters ---
+// --- CRT Scanline & Horizontal Deflection Slip Parameters ---
 const float SCANLINE_STRENGTH = 0.085;    // Subtle scanline darkening (0.0 = off)
 const float SCANLINE_SPACING = 3.0;       // Pixel spacing between scanlines
 const float REFRESH_BAR_STRENGTH = 0.035; // Faint rolling P31 green CRT refresh gleam
 const float REFRESH_BAR_SPEED = 0.14;     // Speed of rolling refresh scan beam
-const float REFRACT_STRENGTH = 0.0042;    // Subtle glass-lens background refraction along the scan beam
-const float PRISM_SPLIT = 0.0009;         // Tiny R/B chromatic prism dispersion on refracted background
+const float LINE_SHIFT_MAX = 0.0045;      // Max horizontal scanline misalignment along the beam
+const float DEFLECT_CHROMA = 0.0010;      // Tiny R/B electron-gun misconvergence on shifted lines
 
 // --- Cathode-Ray Phosphor Burn Parameters ---
 const float AFTERGLOW_DURATION = 0.36;    // Phosphor decay time at previous cursor (seconds)
@@ -24,48 +24,59 @@ float sdfBox(vec2 p, vec2 center, vec2 halfSize) {
     return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0);
 }
 
+float hash11(float p) {
+    p = fract(p * 0.1031);
+    p *= p + 33.33;
+    p *= p + p;
+    return fract(p);
+}
+
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec2 uv = fragCoord.xy / iResolution.xy;
     vec4 origColor = texture(iChannel0, uv);
 
-    // 1. Rolling CRT Scan Beam + Subtle Glass Refraction on Background
+    // 1. Rolling CRT Scan Beam + Authentic Horizontal Scanline Deflection Shift (background only)
     float barPos = fract(1.0 - iTime * REFRESH_BAR_SPEED);
-    // Signed shortest wrap-around vertical distance to the scan beam
     float dy = uv.y - barPos;
     if (dy > 0.5) dy -= 1.0;
     if (dy < -0.5) dy += 1.0;
 
     float barDist = abs(dy);
-    float barEnv = exp(-barDist * 30.0);
+    float barEnv = exp(-barDist * 36.0);
 
-    // Protect bright foreground text so code stays razor-sharp while wallpaper gently refracts
+    // Protect bright foreground text so code never wobbles while background scanlines slip
     float origLum = dot(origColor.rgb, vec3(0.2126, 0.7152, 0.0722));
     float bgMask = 1.0 - smoothstep(0.24, 0.52, origLum);
 
     vec4 color = origColor;
-    float refractAmt = barEnv * bgMask;
-    if (refractAmt > 0.005) {
-        // Curved glass-lens vertical refraction + tiny horizontal ripple as the beam sweeps past
-        vec2 refractOffset = vec2(
-            sin(uv.x * 18.0 + iTime * 2.2) * REFRACT_STRENGTH * 0.35,
-            (dy / max(barDist + 0.035, 0.035)) * REFRACT_STRENGTH
-        ) * refractAmt;
+    float shiftEnv = barEnv * bgMask;
+    if (shiftEnv > 0.02) {
+        // Quantize vertically to discrete 3px CRT scanline bands so individual lines slip sideways
+        float lineId = floor(fragCoord.y / SCANLINE_SPACING);
+        float jitterTick = floor(iTime * 18.0);
+        // Only a subset of scanlines inside the beam experience horizontal sync slip
+        float linePick = hash11(lineId * 1.91 + jitterTick * 0.17);
+        float dir = (hash11(lineId * 4.37 + 2.3) - 0.5) * 2.0;
+        float lineSlip = step(0.45, linePick) * dir * LINE_SHIFT_MAX * shiftEnv;
 
-        vec2 uvG = clamp(uv + refractOffset, 0.0, 1.0);
-        vec2 uvR = clamp(uv + refractOffset + vec2(PRISM_SPLIT * refractAmt, 0.0), 0.0, 1.0);
-        vec2 uvB = clamp(uv + refractOffset - vec2(PRISM_SPLIT * refractAmt, 0.0), 0.0, 1.0);
+        if (abs(lineSlip) > 0.0001) {
+            float chroma = DEFLECT_CHROMA * shiftEnv;
+            vec2 uvG = clamp(uv + vec2(lineSlip, 0.0), 0.0, 1.0);
+            vec2 uvR = clamp(uv + vec2(lineSlip + chroma, 0.0), 0.0, 1.0);
+            vec2 uvB = clamp(uv + vec2(lineSlip - chroma, 0.0), 0.0, 1.0);
 
-        vec4 refracted = vec4(
-            texture(iChannel0, uvR).r,
-            texture(iChannel0, uvG).g,
-            texture(iChannel0, uvB).b,
-            texture(iChannel0, uvG).a
-        );
+            vec4 shifted = vec4(
+                texture(iChannel0, uvR).r,
+                texture(iChannel0, uvG).g,
+                texture(iChannel0, uvB).b,
+                texture(iChannel0, uvG).a
+            );
 
-        // Only accept refracted sample if it doesn't accidentally pull a bright text glyph into the background
-        float refLum = dot(refracted.rgb, vec3(0.2126, 0.7152, 0.0722));
-        float safeMix = (1.0 - smoothstep(0.26, 0.50, refLum)) * smoothstep(0.005, 0.12, refractAmt);
-        color = mix(origColor, refracted, safeMix);
+            // Prevent shifted background lines from pulling bright foreground text into gaps
+            float refLum = dot(shifted.rgb, vec3(0.2126, 0.7152, 0.0722));
+            float safeMix = (1.0 - smoothstep(0.26, 0.50, refLum)) * smoothstep(0.02, 0.15, shiftEnv);
+            color = mix(origColor, shifted, safeMix);
+        }
     }
 
     // 2. Subtle Retro CRT Scanlines + P31 Green Phosphor Refresh Gleam
