@@ -27,7 +27,7 @@
 
 ## 在新 Mac 上一键安装
 
-无需提前安装 Ghostty——脚本会自动检测并在缺失时通过 Homebrew 或官方 `Ghostty.dmg` 自动安装：
+无需提前安装 Ghostty、Oh My Zsh 或字体——脚本会自动检测并在缺失时自动安装 Ghostty、校验并切换默认 Zsh、安装 Oh My Zsh / Powerlevel10k / 插件及全部 CLI 工具：
 
 ```zsh
 git clone git@github.com:DannyZomX/ghostty-crt-dotfiles.git ~/ghostty-crt-dotfiles

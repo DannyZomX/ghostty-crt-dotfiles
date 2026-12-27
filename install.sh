@@ -110,8 +110,25 @@ else
   warn "已跳过字体安装"
 fi
 
-step "3/7 安装 Oh My Zsh、Powerlevel10k 与 Zsh 增强插件"
+step "3/7 检查 Zsh 并安装 Oh My Zsh、Powerlevel10k 与增强插件"
+if ! command -v zsh >/dev/null 2>&1; then
+  if command -v brew >/dev/null 2>&1; then
+    warn "未检测到 zsh，正在通过 Homebrew 安装..."
+    brew install zsh
+  else
+    echo "错误: 未检测到 zsh，请先安装 zsh 后重试。" >&2
+    exit 1
+  fi
+fi
+
+ZSH_PATH="$(command -v zsh)"
+if [[ "${SHELL:-}" != *zsh ]]; then
+  warn "当前默认 Shell 不是 zsh ($SHELL)，尝试切换默认 Shell 为 $ZSH_PATH..."
+  chsh -s "$ZSH_PATH" || warn "自动切换默认 Shell 未完成，安装后可手动执行: chsh -s $ZSH_PATH"
+fi
+
 if [[ ! -d "$HOME/.oh-my-zsh" ]]; then
+  warn "未检测到 Oh My Zsh，正在自动安装..."
   RUNZSH=no CHSH=no KEEP_ZSHRC=yes sh -c \
     "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 fi
@@ -128,7 +145,7 @@ fi
 if [[ ! -d "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting" ]]; then
   git clone --depth=1 https://github.com/zsh-users/zsh-syntax-highlighting.git "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting"
 fi
-info "Oh My Zsh + Powerlevel10k + 插件已就绪"
+info "Zsh + Oh My Zsh + Powerlevel10k + 插件已就绪"
 
 step "4/7 部署 Ghostty 配置、GLSL 着色器与背景图"
 mkdir -p "$HOME/.config/ghostty/shaders" "$HOME/.config/ghostty/backgrounds"
@@ -166,17 +183,28 @@ EOF
   mv "$TMP_ZSHRC" "$HOME/.zshrc"
 fi
 
-# 更新主题与插件（如已有 ZSH_THEME / plugins 定义）
-if grep -q '^ZSH_THEME=' "$HOME/.zshrc"; then
-  sed -i '' 's|^ZSH_THEME=.*|ZSH_THEME="powerlevel10k/powerlevel10k"|' "$HOME/.zshrc"
-else
-  printf '\nZSH_THEME="powerlevel10k/powerlevel10k"\n' >> "$HOME/.zshrc"
-fi
+# 确保 ~/.zshrc 正确加载 Oh My Zsh、主题与插件（兼容全新空白机器）
+if ! grep -q "oh-my-zsh.sh" "$HOME/.zshrc"; then
+  cat <<'EOF' >> "$HOME/.zshrc"
 
-if grep -q '^plugins=(' "$HOME/.zshrc"; then
-  sed -i '' 's|^plugins=(.*)|plugins=(git zsh-autosuggestions zsh-syntax-highlighting)|' "$HOME/.zshrc"
+# Oh My Zsh 基础初始化
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME="powerlevel10k/powerlevel10k"
+plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
+source "$ZSH/oh-my-zsh.sh"
+EOF
 else
-  printf 'plugins=(git zsh-autosuggestions zsh-syntax-highlighting)\n' >> "$HOME/.zshrc"
+  if grep -q '^ZSH_THEME=' "$HOME/.zshrc"; then
+    sed -i '' 's|^ZSH_THEME=.*|ZSH_THEME="powerlevel10k/powerlevel10k"|' "$HOME/.zshrc"
+  else
+    printf '\nZSH_THEME="powerlevel10k/powerlevel10k"\n' >> "$HOME/.zshrc"
+  fi
+
+  if grep -q '^plugins=(' "$HOME/.zshrc"; then
+    sed -i '' 's|^plugins=(.*)|plugins=(git zsh-autosuggestions zsh-syntax-highlighting)|' "$HOME/.zshrc"
+  else
+    printf 'plugins=(git zsh-autosuggestions zsh-syntax-highlighting)\n' >> "$HOME/.zshrc"
+  fi
 fi
 
 # 幂等写入/更新配置片段
