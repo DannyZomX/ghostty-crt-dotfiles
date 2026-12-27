@@ -1,7 +1,7 @@
 # === ghostty-crt-dotfiles START ===
 export PATH="$HOME/.local/bin:$PATH"
 
-# Catppuccin Mocha 语法高亮与自动建议配色
+# Catppuccin Mocha syntax highlighting & autosuggestions palette
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#6c7086'
 typeset -A ZSH_HIGHLIGHT_STYLES
 ZSH_HIGHLIGHT_STYLES[default]='fg=#cdd6f4'
@@ -20,7 +20,7 @@ ZSH_HIGHLIGHT_STYLES[single-hyphen-option]='fg=#94e2d5'
 ZSH_HIGHLIGHT_STYLES[double-hyphen-option]='fg=#94e2d5'
 ZSH_HIGHLIGHT_STYLES[comment]='fg=#6c7086'
 
-# 现代彩色 CLI 工具美化 (lsd / bat / fzf / zoxide / fastfetch)
+# Modern colorized CLI aliases (lsd / bat / fzf / zoxide)
 if command -v lsd >/dev/null 2>&1; then
   alias ls='lsd'
   alias l='lsd -l --git'
@@ -47,6 +47,6 @@ if command -v zoxide >/dev/null 2>&1; then
   eval "$(zoxide init zsh)"
 fi
 
-# Powerlevel10k 配置
+# Powerlevel10k prompt config
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 # === ghostty-crt-dotfiles END ===

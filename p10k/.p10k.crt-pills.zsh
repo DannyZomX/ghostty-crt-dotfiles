@@ -1,8 +1,7 @@
 # ==============================================================================
-# Powerlevel10k 配置文件 — 暗黑荧光胶囊风 (CRT Dark Phosphor Pills · 方案 A)
-# 专配 Ghostty (P31 荧光绿 CRT 扫描线 + 阴极射线烧屏 + 世界 Bug + Catppuccin Mocha)
-# 原彩虹版已备份至 ~/.p10k.rainbow.zsh
-# 修改后运行: source ~/.p10k.zsh 即可立即生效
+# Powerlevel10k Config — CRT Dark Phosphor Pills (Preset A · Default)
+# Tailored for Ghostty (P31 CRT Scanlines + Phosphor Burn + Catppuccin Mocha)
+# Reload immediately with: source ~/.p10k.zsh
 # ==============================================================================
 
 # Temporarily change options.
@@ -21,56 +20,56 @@
   # Zsh >= 5.1 is required.
   [[ $ZSH_VERSION == (5.<1->*|<6->.*) ]] || return
 
-  # CRT Dark Phosphor Palette（深炭黑胶囊底 + P31 荧光绿 / 青 / 琥珀字）
-  local bg_deep='#181825'      # 深炭黑（最外侧胶囊底）
-  local bg_mid='#24273a'       # 暗石板灰（目录与工具胶囊底）
-  local bg_soft='#313244'      # 柔和深灰（Git 等相邻胶囊底，营造低饱和层次感）
-  local bg_err='#3b1f2b'       # 暗酒红（报错胶囊底，低调不刺眼）
+  # CRT Dark Phosphor Palette (matte charcoal pills + P31 green / cyan / amber text)
+  local bg_deep='#181825'       # Deep charcoal (outermost pills)
+  local bg_mid='#24273a'        # Dark slate (directory & tool pills)
+  local bg_soft='#313244'       # Soft slate (adjacent Git/status pills)
+  local bg_err='#3b1f2b'        # Muted crimson (error pill background)
 
-  local phosphor='#47ff7a'      # 经典 P31 CRT 荧光绿
-  local phosphor_soft='#a6e3a1' # 柔和薄荷绿
-  local mint_white='#d9f7e3'   # 浅荧光白
-  local muted='#7f849c'        # 暗灰文字（缩写路径/分隔符）
-  local cyan_crt='#89dceb'     # CRT 青光
-  local amber_crt='#f9c87c'    # 复古 P3 琥珀黄
-  local err_red='#f38ba8'      # 柔和告警红
+  local phosphor='#47ff7a'      # Classic P31 CRT phosphor green
+  local phosphor_soft='#a6e3a1' # Soft mint green
+  local mint_white='#d9f7e3'    # Pale phosphor white
+  local muted='#7f849c'         # Muted gray (shortened dirs / metadata)
+  local cyan_crt='#89dceb'      # CRT phosphor cyan
+  local amber_crt='#f9c87c'     # Vintage P3 amber
+  local err_red='#f38ba8'       # Soft alert red
 
-  # -----------------------------[ 提示符布局 ]---------------------------------
+  # -----------------------------[ Prompt Layout ]------------------------------
   typeset -g POWERLEVEL9K_LEFT_PROMPT_ELEMENTS=(
     # Line 1
-    os_icon                 # macOS 荧光绿图标胶囊
-    dir                     # 暗底青绿目录胶囊
-    vcs                     # 暗底荧光绿/琥珀 Git 状态胶囊
+    os_icon                 # macOS phosphor-green icon pill
+    dir                     # Current directory pill
+    vcs                     # Git status pill
     # Line 2
     newline
-    prompt_char             # P31 荧光绿输入箭头
+    prompt_char             # P31 phosphor-green prompt arrow
   )
 
   typeset -g POWERLEVEL9K_RIGHT_PROMPT_ELEMENTS=(
     # Line 1
-    status                  # 命令失败时显示暗红告警胶囊
-    command_execution_time  # 耗时命令计时 (>= 2s)
-    background_jobs         # 后台任务指示
+    status                  # Non-zero exit code pill
+    command_execution_time  # Command duration (>= 2s)
+    background_jobs         # Background jobs indicator
     virtualenv              # Python venv
-    anaconda                # Conda 环境
-    pyenv                   # Pyenv 版本
-    nvm                     # Node.js (nvm) 版本
-    rust_version            # Rust 版本 (项目内显示)
-    go_version              # Go 版本 (项目内显示)
-    kubecontext             # Kubernetes 上下文
-    context                 # 仅 SSH / root 时显示 user@host
-    time                    # 深炭黑时间胶囊
+    anaconda                # Conda env
+    pyenv                   # Pyenv version
+    nvm                     # Node.js (nvm) version
+    rust_version            # Rust version (project-only)
+    go_version              # Go version (project-only)
+    kubecontext             # Kubernetes context
+    context                 # user@host (SSH / root only)
+    time                    # Current time pill
     # Line 2
     newline
   )
 
-  # -----------------------------[ 字体与胶囊样式 ]-----------------------------
+  # -----------------------------[ Font & Pill Caps ]---------------------------
   typeset -g POWERLEVEL9K_MODE=nerdfont-v3
   typeset -g POWERLEVEL9K_ICON_PADDING=none
   typeset -g POWERLEVEL9K_ICON_BEFORE_CONTENT=true
   typeset -g POWERLEVEL9K_PROMPT_ADD_NEWLINE=true
 
-  # 无框设计，让暗底圆角胶囊自然浮在 CRT 扫描线与壁纸之上
+  # Clean borderless layout over CRT scanlines & wallpaper
   typeset -g POWERLEVEL9K_MULTILINE_FIRST_PROMPT_PREFIX=
   typeset -g POWERLEVEL9K_MULTILINE_NEWLINE_PROMPT_PREFIX=
   typeset -g POWERLEVEL9K_MULTILINE_LAST_PROMPT_PREFIX=
@@ -79,7 +78,7 @@
   typeset -g POWERLEVEL9K_MULTILINE_LAST_PROMPT_SUFFIX=
   typeset -g POWERLEVEL9K_MULTILINE_FIRST_PROMPT_GAP_CHAR=' '
 
-  # 圆角胶囊端帽与分隔符
+  # Rounded pill caps & separators
   typeset -g POWERLEVEL9K_LEFT_PROMPT_FIRST_SEGMENT_START_SYMBOL='\uE0B6'
   typeset -g POWERLEVEL9K_LEFT_PROMPT_LAST_SEGMENT_END_SYMBOL='\uE0B4'
   typeset -g POWERLEVEL9K_LEFT_SEGMENT_SEPARATOR='\uE0B4'
@@ -109,7 +108,7 @@
   typeset -g POWERLEVEL9K_PROMPT_CHAR_LEFT_PROMPT_FIRST_SEGMENT_START_SYMBOL=
   typeset -g POWERLEVEL9K_PROMPT_CHAR_LEFT_{LEFT,RIGHT}_WHITESPACE=
 
-  # -----------------------------[ dir: 当前目录 ]------------------------------
+  # -----------------------------[ dir: Directory ]-----------------------------
   typeset -g POWERLEVEL9K_DIR_BACKGROUND=$bg_mid
   typeset -g POWERLEVEL9K_DIR_FOREGROUND=$mint_white
   typeset -g POWERLEVEL9K_DIR_SHORTENED_FOREGROUND=$muted
@@ -133,8 +132,8 @@
   typeset -g POWERLEVEL9K_SHORTEN_FOLDER_MARKER="(${(j:|:)anchor_files})"
   typeset -g POWERLEVEL9K_DIR_TRUNCATE_BEFORE_MARKER=false
 
-  # -----------------------------[ vcs: Git 状态 ]------------------------------
-  # 统一深灰胶囊底，用荧光绿 / 琥珀黄 / 青色 / 告警红区分状态
+  # -----------------------------[ vcs: Git Status ]----------------------------
+  # Uniform dark slate pill with phosphor green / amber / cyan / red state text
   typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND=$bg_soft
   typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND=$bg_soft
   typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND=$bg_soft
@@ -216,7 +215,7 @@
   typeset -g POWERLEVEL9K_VCS_{STAGED,UNSTAGED,UNTRACKED,CONFLICTED,COMMITS_AHEAD,COMMITS_BEHIND}_MAX_NUM=-1
   typeset -g POWERLEVEL9K_VCS_BACKENDS=(git)
 
-  # -----------------------------[ status: 退出码 ]-----------------------------
+  # -----------------------------[ status: Exit Code ]--------------------------
   typeset -g POWERLEVEL9K_STATUS_EXTENDED_STATES=true
   typeset -g POWERLEVEL9K_STATUS_OK=false
   typeset -g POWERLEVEL9K_STATUS_OK_PIPE=true
@@ -240,7 +239,7 @@
   typeset -g POWERLEVEL9K_STATUS_ERROR_PIPE_FOREGROUND=$err_red
   typeset -g POWERLEVEL9K_STATUS_ERROR_PIPE_BACKGROUND=$bg_err
 
-  # -----------------------------[ 右侧工具与环境胶囊 ]-------------------------
+  # -----------------------------[ Right Segments ]-----------------------------
   typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND=$amber_crt
   typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_BACKGROUND=$bg_soft
   typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_THRESHOLD=2
@@ -300,7 +299,7 @@
   typeset -g POWERLEVEL9K_TIME_FORMAT='%D{%H:%M}'
   typeset -g POWERLEVEL9K_TIME_UPDATE_ON_COMMAND=false
 
-  # -----------------------------[ 性能与瞬态提示符 ]---------------------------
+  # -----------------------------[ Performance & Transient Prompt ]-------------
   typeset -g POWERLEVEL9K_TRANSIENT_PROMPT=always
   typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
   typeset -g POWERLEVEL9K_DISABLE_HOT_RELOAD=true

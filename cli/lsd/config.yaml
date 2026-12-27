@@ -1,4 +1,4 @@
-# lsd 配置 — 搭配 Maple Mono NF CN 与 Catppuccin Mocha
+# lsd configuration — tuned for Maple Mono NF CN & Catppuccin Mocha
 classic: false
 color:
   when: auto

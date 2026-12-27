@@ -1,8 +1,8 @@
 # ==============================================================================
-# Powerlevel10k 配置文件 — 极简 CRT 绿屏无底风 (CRT Lean Phosphor · 方案 B)
-# 去掉所有胶囊背景色块，仅保留 P31 荧光绿 / 青 / 琥珀发光文字与 Nerd Font 图标
-# 实时预览: source ~/.p10k.crt-lean.zsh
-# 设为默认: cp ~/.p10k.crt-lean.zsh ~/.p10k.zsh && source ~/.p10k.zsh
+# Powerlevel10k Config — CRT Lean Phosphor (Preset B · Borderless)
+# Zero background blocks; pure P31 green / cyan / amber text + Nerd Font icons
+# Live preview: source ~/.p10k.crt-lean.zsh
+# Set default:  cp ~/.p10k.crt-lean.zsh ~/.p10k.zsh && source ~/.p10k.zsh
 # ==============================================================================
 
 # Temporarily change options.
@@ -21,51 +21,51 @@
   # Zsh >= 5.1 is required.
   [[ $ZSH_VERSION == (5.<1->*|<6->.*) ]] || return
 
-  # CRT P31 Lean Phosphor Palette（透明无底 + 经典荧光绿 / 青 / 琥珀字）
-  local phosphor='#47ff7a'      # 经典 P31 CRT 荧光绿
-  local phosphor_soft='#a6e3a1' # 柔和薄荷绿
-  local mint_white='#d9f7e3'    # 浅荧光白
-  local muted='#6c7086'         # 暗灰辅助信息（时间 / 缩写目录）
-  local cyan_crt='#89dceb'      # CRT 青光
-  local amber_crt='#f9c87c'     # 复古 P3 琥珀黄
-  local err_red='#f38ba8'       # 柔和告警红
+  # CRT P31 Lean Phosphor Palette (transparent background + phosphor text)
+  local phosphor='#47ff7a'      # Classic P31 CRT phosphor green
+  local phosphor_soft='#a6e3a1' # Soft mint green
+  local mint_white='#d9f7e3'    # Pale phosphor white
+  local muted='#6c7086'         # Muted gray (time / shortened dirs)
+  local cyan_crt='#89dceb'      # CRT phosphor cyan
+  local amber_crt='#f9c87c'     # Vintage P3 amber
+  local err_red='#f38ba8'       # Soft alert red
 
-  # -----------------------------[ 提示符布局 ]---------------------------------
+  # -----------------------------[ Prompt Layout ]------------------------------
   typeset -g POWERLEVEL9K_LEFT_PROMPT_ELEMENTS=(
     # Line 1
-    os_icon                 # 荧光绿 macOS 图标
-    dir                     # 青色目录路径
-    vcs                     # 荧光绿 / 琥珀 Git 状态
+    os_icon                 # Phosphor-green macOS icon
+    dir                     # Cyan directory path
+    vcs                     # Phosphor-green / amber Git status
     # Line 2
     newline
-    prompt_char             # P31 荧光绿输入箭头
+    prompt_char             # P31 phosphor-green prompt arrow
   )
 
   typeset -g POWERLEVEL9K_RIGHT_PROMPT_ELEMENTS=(
     # Line 1
-    status                  # 失败时显示退出码
-    command_execution_time  # 耗时命令计时 (>= 2s)
-    background_jobs         # 后台任务指示
+    status                  # Non-zero exit code
+    command_execution_time  # Command duration (>= 2s)
+    background_jobs         # Background jobs indicator
     virtualenv              # Python venv
-    anaconda                # Conda 环境
-    pyenv                   # Pyenv 版本
-    nvm                     # Node.js (nvm) 版本
-    rust_version            # Rust 版本 (项目内显示)
-    go_version              # Go 版本 (项目内显示)
-    kubecontext             # Kubernetes 上下文
-    context                 # 仅 SSH / root 时显示 user@host
-    time                    # 低调灰绿时间
+    anaconda                # Conda env
+    pyenv                   # Pyenv version
+    nvm                     # Node.js (nvm) version
+    rust_version            # Rust version (project-only)
+    go_version              # Go version (project-only)
+    kubecontext             # Kubernetes context
+    context                 # user@host (SSH / root only)
+    time                    # Muted timestamp
     # Line 2
     newline
   )
 
-  # -----------------------------[ 极简无底样式 ]-------------------------------
+  # -----------------------------[ Minimal Borderless Style ]-------------------
   typeset -g POWERLEVEL9K_MODE=nerdfont-v3
   typeset -g POWERLEVEL9K_ICON_PADDING=none
   typeset -g POWERLEVEL9K_ICON_BEFORE_CONTENT=true
   typeset -g POWERLEVEL9K_PROMPT_ADD_NEWLINE=true
 
-  # 透明无背景色块、无端帽、无边框线
+  # Transparent background, no pill caps or frame lines
   typeset -g POWERLEVEL9K_BACKGROUND=
   typeset -g POWERLEVEL9K_MULTILINE_FIRST_PROMPT_PREFIX=
   typeset -g POWERLEVEL9K_MULTILINE_NEWLINE_PROMPT_PREFIX=
@@ -98,7 +98,7 @@
   typeset -g POWERLEVEL9K_PROMPT_CHAR_OVERWRITE_STATE=true
   typeset -g POWERLEVEL9K_PROMPT_CHAR_LEFT_{LEFT,RIGHT}_WHITESPACE=
 
-  # -----------------------------[ dir: 当前目录 ]------------------------------
+  # -----------------------------[ dir: Directory ]-----------------------------
   typeset -g POWERLEVEL9K_DIR_FOREGROUND=$mint_white
   typeset -g POWERLEVEL9K_DIR_SHORTENED_FOREGROUND=$muted
   typeset -g POWERLEVEL9K_DIR_ANCHOR_FOREGROUND=$cyan_crt
@@ -121,7 +121,7 @@
   typeset -g POWERLEVEL9K_SHORTEN_FOLDER_MARKER="(${(j:|:)anchor_files})"
   typeset -g POWERLEVEL9K_DIR_TRUNCATE_BEFORE_MARKER=false
 
-  # -----------------------------[ vcs: Git 状态 ]------------------------------
+  # -----------------------------[ vcs: Git Status ]----------------------------
   typeset -g POWERLEVEL9K_VCS_BRANCH_ICON='\uF126 '
   typeset -g POWERLEVEL9K_VCS_UNTRACKED_ICON='?'
 
@@ -193,7 +193,7 @@
   typeset -g POWERLEVEL9K_VCS_BACKENDS=(git)
   typeset -g POWERLEVEL9K_VCS_LOADING_FOREGROUND=$muted
 
-  # -----------------------------[ status: 退出码 ]-----------------------------
+  # -----------------------------[ status: Exit Code ]--------------------------
   typeset -g POWERLEVEL9K_STATUS_EXTENDED_STATES=true
   typeset -g POWERLEVEL9K_STATUS_OK=false
   typeset -g POWERLEVEL9K_STATUS_OK_PIPE=true
@@ -213,7 +213,7 @@
   typeset -g POWERLEVEL9K_STATUS_ERROR_PIPE_VISUAL_IDENTIFIER_EXPANSION='✘'
   typeset -g POWERLEVEL9K_STATUS_ERROR_PIPE_FOREGROUND=$err_red
 
-  # -----------------------------[ 右侧工具与环境 ]-----------------------------
+  # -----------------------------[ Right Segments ]-----------------------------
   typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND=$amber_crt
   typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_THRESHOLD=2
   typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PRECISION=0
@@ -260,7 +260,7 @@
   typeset -g POWERLEVEL9K_TIME_FORMAT='%D{%H:%M}'
   typeset -g POWERLEVEL9K_TIME_UPDATE_ON_COMMAND=false
 
-  # -----------------------------[ 性能与瞬态提示符 ]---------------------------
+  # -----------------------------[ Performance & Transient Prompt ]-------------
   typeset -g POWERLEVEL9K_TRANSIENT_PROMPT=always
   typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
   typeset -g POWERLEVEL9K_DISABLE_HOT_RELOAD=true

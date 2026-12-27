@@ -1,8 +1,7 @@
 # ==============================================================================
-# Powerlevel10k 配置文件 — Catppuccin Mocha 圆角胶囊彩虹风 (Rainbow Pills)
-# 搭配 Ghostty (Catppuccin Mocha + Maple Mono NF CN + 轻度毛玻璃)
-# 如需微调后立即生效，运行: source ~/.p10k.zsh
-# 如需重新进入交互式向导，运行: p10k configure
+# Powerlevel10k Config — Catppuccin Mocha Rainbow Pills (Preset C)
+# Live preview: source ~/.p10k.rainbow.zsh
+# Set default:  cp ~/.p10k.rainbow.zsh ~/.p10k.zsh && source ~/.p10k.zsh
 # ==============================================================================
 
 # Temporarily change options.
@@ -39,42 +38,42 @@
   local blue='#89b4fa'
   local lavender='#b4befe'
 
-  # -----------------------------[ 提示符布局 ]---------------------------------
+  # -----------------------------[ Prompt Layout ]------------------------------
   typeset -g POWERLEVEL9K_LEFT_PROMPT_ELEMENTS=(
     # Line 1
-    os_icon                 # macOS 图标胶囊
-    dir                     # 当前目录胶囊
-    vcs                     # Git 状态胶囊
+    os_icon                 # macOS icon pill
+    dir                     # Current directory pill
+    vcs                     # Git status pill
     # Line 2
     newline
-    prompt_char             # 极简输入箭头
+    prompt_char             # Minimal prompt arrow
   )
 
   typeset -g POWERLEVEL9K_RIGHT_PROMPT_ELEMENTS=(
     # Line 1
-    status                  # 命令失败时显示退出码
-    command_execution_time  # 耗时命令计时 (>= 2s)
-    background_jobs         # 后台任务指示
+    status                  # Non-zero exit code pill
+    command_execution_time  # Command duration (>= 2s)
+    background_jobs         # Background jobs indicator
     virtualenv              # Python venv
-    anaconda                # Conda 环境
-    pyenv                   # Pyenv 版本
-    nvm                     # Node.js (nvm) 版本
-    rust_version            # Rust 版本 (项目内显示)
-    go_version              # Go 版本 (项目内显示)
-    kubecontext             # Kubernetes 上下文
-    context                 # 仅 SSH / root 时显示 user@host
-    time                    # 当前时间胶囊
+    anaconda                # Conda env
+    pyenv                   # Pyenv version
+    nvm                     # Node.js (nvm) version
+    rust_version            # Rust version (project-only)
+    go_version              # Go version (project-only)
+    kubecontext             # Kubernetes context
+    context                 # user@host (SSH / root only)
+    time                    # Current time pill
     # Line 2
     newline
   )
 
-  # -----------------------------[ 字体与胶囊样式 ]-----------------------------
+  # -----------------------------[ Font & Pill Caps ]---------------------------
   typeset -g POWERLEVEL9K_MODE=nerdfont-v3
   typeset -g POWERLEVEL9K_ICON_PADDING=none
   typeset -g POWERLEVEL9K_ICON_BEFORE_CONTENT=true
   typeset -g POWERLEVEL9K_PROMPT_ADD_NEWLINE=true
 
-  # 去掉生硬的边框线条，让圆角胶囊在毛玻璃背景上更通透
+  # Clean borderless layout over frosted-glass background
   typeset -g POWERLEVEL9K_MULTILINE_FIRST_PROMPT_PREFIX=
   typeset -g POWERLEVEL9K_MULTILINE_NEWLINE_PROMPT_PREFIX=
   typeset -g POWERLEVEL9K_MULTILINE_LAST_PROMPT_PREFIX=
@@ -83,7 +82,7 @@
   typeset -g POWERLEVEL9K_MULTILINE_LAST_PROMPT_SUFFIX=
   typeset -g POWERLEVEL9K_MULTILINE_FIRST_PROMPT_GAP_CHAR=' '
 
-  # 圆角胶囊分隔符（左右两侧均为圆润半圆端帽）
+  # Rounded pill caps & separators
   typeset -g POWERLEVEL9K_LEFT_PROMPT_FIRST_SEGMENT_START_SYMBOL='\uE0B6'
   typeset -g POWERLEVEL9K_LEFT_PROMPT_LAST_SEGMENT_END_SYMBOL='\uE0B4'
   typeset -g POWERLEVEL9K_LEFT_SEGMENT_SEPARATOR='\uE0B4'
@@ -113,7 +112,7 @@
   typeset -g POWERLEVEL9K_PROMPT_CHAR_LEFT_PROMPT_FIRST_SEGMENT_START_SYMBOL=
   typeset -g POWERLEVEL9K_PROMPT_CHAR_LEFT_{LEFT,RIGHT}_WHITESPACE=
 
-  # -----------------------------[ dir: 当前目录 ]------------------------------
+  # -----------------------------[ dir: Directory ]-----------------------------
   typeset -g POWERLEVEL9K_DIR_BACKGROUND=$blue
   typeset -g POWERLEVEL9K_DIR_FOREGROUND=$crust
   typeset -g POWERLEVEL9K_DIR_SHORTENED_FOREGROUND=$surface0
@@ -137,7 +136,7 @@
   typeset -g POWERLEVEL9K_SHORTEN_FOLDER_MARKER="(${(j:|:)anchor_files})"
   typeset -g POWERLEVEL9K_DIR_TRUNCATE_BEFORE_MARKER=false
 
-  # -----------------------------[ vcs: Git 状态 ]------------------------------
+  # -----------------------------[ vcs: Git Status ]----------------------------
   typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND=$green
   typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND=$yellow
   typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND=$teal
@@ -219,9 +218,9 @@
   typeset -g POWERLEVEL9K_VCS_{STAGED,UNSTAGED,UNTRACKED,CONFLICTED,COMMITS_AHEAD,COMMITS_BEHIND}_MAX_NUM=-1
   typeset -g POWERLEVEL9K_VCS_BACKENDS=(git)
 
-  # -----------------------------[ status: 退出码 ]-----------------------------
+  # -----------------------------[ status: Exit Code ]--------------------------
   typeset -g POWERLEVEL9K_STATUS_EXTENDED_STATES=true
-  # 成功时不重复显示绿色胶囊（左侧 prompt_char 已用颜色表示状态）
+  # Hide redundant OK pill since prompt_char already indicates success in green
   typeset -g POWERLEVEL9K_STATUS_OK=false
   typeset -g POWERLEVEL9K_STATUS_OK_PIPE=true
   typeset -g POWERLEVEL9K_STATUS_OK_PIPE_VISUAL_IDENTIFIER_EXPANSION='✔'
@@ -244,20 +243,20 @@
   typeset -g POWERLEVEL9K_STATUS_ERROR_PIPE_FOREGROUND=$crust
   typeset -g POWERLEVEL9K_STATUS_ERROR_PIPE_BACKGROUND=$red
 
-  # -----------------------------[ 右侧工具与环境胶囊 ]-------------------------
-  # 命令执行耗时
+  # -----------------------------[ Right Segments ]-----------------------------
+  # Command execution time
   typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND=$crust
   typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_BACKGROUND=$peach
   typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_THRESHOLD=2
   typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PRECISION=0
   typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FORMAT='d h m s'
 
-  # 后台任务
+  # Background jobs
   typeset -g POWERLEVEL9K_BACKGROUND_JOBS_FOREGROUND=$crust
   typeset -g POWERLEVEL9K_BACKGROUND_JOBS_BACKGROUND=$pink
   typeset -g POWERLEVEL9K_BACKGROUND_JOBS_VERBOSE=false
 
-  # Python 环境
+  # Python environments
   typeset -g POWERLEVEL9K_VIRTUALENV_FOREGROUND=$crust
   typeset -g POWERLEVEL9K_VIRTUALENV_BACKGROUND=$yellow
   typeset -g POWERLEVEL9K_VIRTUALENV_SHOW_PYTHON_VERSION=false
@@ -280,7 +279,7 @@
   typeset -g POWERLEVEL9K_NVM_PROMPT_ALWAYS_SHOW=false
   typeset -g POWERLEVEL9K_NVM_SHOW_SYSTEM=true
 
-  # Rust & Go (仅在对应项目目录内显示)
+  # Rust & Go (shown only inside matching project directories)
   typeset -g POWERLEVEL9K_RUST_VERSION_FOREGROUND=$crust
   typeset -g POWERLEVEL9K_RUST_VERSION_BACKGROUND=$peach
   typeset -g POWERLEVEL9K_RUST_VERSION_PROJECT_ONLY=true
@@ -294,7 +293,7 @@
   typeset -g POWERLEVEL9K_KUBECONTEXT_DEFAULT_FOREGROUND=$crust
   typeset -g POWERLEVEL9K_KUBECONTEXT_DEFAULT_BACKGROUND=$lavender
 
-  # Context (仅在 SSH 或 root 会话下显示)
+  # Context (shown only in SSH or root sessions)
   typeset -g POWERLEVEL9K_CONTEXT_ROOT_FOREGROUND=$crust
   typeset -g POWERLEVEL9K_CONTEXT_ROOT_BACKGROUND=$red
   typeset -g POWERLEVEL9K_CONTEXT_{REMOTE,REMOTE_SUDO}_FOREGROUND=$rosewater
@@ -306,17 +305,17 @@
   typeset -g POWERLEVEL9K_CONTEXT_TEMPLATE='%n@%m'
   typeset -g POWERLEVEL9K_CONTEXT_{DEFAULT,SUDO}_{CONTENT,VISUAL_IDENTIFIER}_EXPANSION=
 
-  # 时间胶囊
+  # Current time pill
   typeset -g POWERLEVEL9K_TIME_FOREGROUND=$crust
   typeset -g POWERLEVEL9K_TIME_BACKGROUND=$mauve
   typeset -g POWERLEVEL9K_TIME_FORMAT='%D{%H:%M}'
   typeset -g POWERLEVEL9K_TIME_UPDATE_ON_COMMAND=false
 
-  # -----------------------------[ 性能与瞬态提示符 ]---------------------------
-  # 瞬态提示符：执行命令后自动将历史提示符收起为简洁的 ❯
+  # -----------------------------[ Performance & Transient Prompt ]-------------
+  # Transient prompt: collapse past prompts into a clean ❯ arrow
   typeset -g POWERLEVEL9K_TRANSIENT_PROMPT=always
 
-  # 启用 Instant Prompt 且静默处理初始化输出（避免 nvm 等产生警告）
+  # Enable quiet Instant Prompt (suppresses init warnings from tools like nvm)
   typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
 
   typeset -g POWERLEVEL9K_DISABLE_HOT_RELOAD=true
