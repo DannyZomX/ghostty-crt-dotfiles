@@ -83,7 +83,8 @@ cd ~/ghostty-crt-dotfiles
 
 | 参数 | 作用 |
 | :--- | :--- |
-| `./install.sh` | 默认全量安装（提示符使用 **暗黑荧光胶囊风**） |
+| `./install.sh` | 默认全量安装（自动识别中/英文系统语言，提示符使用 **暗黑荧光胶囊风**） |
+| `./install.sh --lang=zh` / `--lang=en` | 手动指定安装脚本输出为中文或英文 |
 | `./install.sh --p10k=lean` | 使用 **极简 CRT 无底绿屏风** 提示符 |
 | `./install.sh --p10k=rainbow` | 使用 **Catppuccin 彩虹糖果胶囊** 提示符 |
 | `./install.sh --skip-ghostty` | 跳过自动安装 `Ghostty.app` |

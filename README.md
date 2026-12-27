@@ -83,7 +83,8 @@ cd ~/ghostty-crt-dotfiles
 
 | Flag | Description |
 | :--- | :--- |
-| `./install.sh` | Full install with **Dark Phosphor Pills** P10k prompt (default) |
+| `./install.sh` | Full install with **Dark Phosphor Pills** prompt (auto-detects EN / ZH locale) |
+| `./install.sh --lang=en` / `--lang=zh` | Force English or Simplified Chinese installer output |
 | `./install.sh --p10k=lean` | Use **CRT Lean Phosphor** (borderless green prompt) |
 | `./install.sh --p10k=rainbow` | Use **Catppuccin Rainbow Pills** prompt |
 | `./install.sh --skip-ghostty` | Skip auto-installing `Ghostty.app` |
