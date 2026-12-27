@@ -24,10 +24,8 @@ font-feature = +zero, +cv01, +calt
 background-opacity = 0.90
 background-blur = 20
 
-# 背景图片（全屏等比铺满，与 Catppuccin Mocha 深色底柔和融合）
+# Background image (full-bleed cover, softly blended with Catppuccin Mocha base)
 background-image = __HOME__/.config/ghostty/backgrounds/M3.jpeg
-# background-image = __HOME__/.config/ghostty/backgrounds/Autumn_Palette.jpg
-# background-image = __HOME__/.config/ghostty/backgrounds/earth.jpeg
 background-image-opacity = 0.22
 background-image-fit = cover
 background-image-position = center
